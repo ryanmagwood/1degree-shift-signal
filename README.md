@@ -1,24 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is the `1-DEGREE SHIFT Signal` Next.js application.
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create `.env.local` with your Supabase credentials:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+3. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app uses Supabase for data storage. Create a `organizations` table with the expected fields in your Supabase project before launching the app. The API routes will seed starter organizations automatically on first request.
+
+## App Structure
+
+- `/` — Dashboard
+- `/signals` — Filterable organization list
+- `/methodology` — Signal methodology overview
+- `/scoring` — SHIFT Score model
+- `/pipeline` — Kanban pipeline board
+- `/pilot` — 90-day pilot plan
+- `/add` — Add a new organization
 
 ## Learn More
 
