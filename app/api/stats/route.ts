@@ -39,12 +39,4 @@ export async function GET() {
     const outreachReady = organizations.filter((org) => org.pipeline_status === "outreach").length;
     return NextResponse.json({ total, highPriority, peBacked, namedContacts, avgScore, outreachReady });
   }
-  const total = organizations.length;
-  const highPriority = organizations.filter((org) => org.score >= 85).length;
-  const peBacked = organizations.filter((org) => org.pe_backed).length;
-  const namedContacts = organizations.filter((org) => org.contact && org.first_name).length;
-  const avgScore = total ? Math.round(organizations.reduce((sum, org) => sum + (org.score ?? 0), 0) / total) : 0;
-  const outreachReady = organizations.filter((org) => org.pipeline_status === "outreach").length;
-
-  return NextResponse.json({ total, highPriority, peBacked, namedContacts, avgScore, outreachReady });
 }
